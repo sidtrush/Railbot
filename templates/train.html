@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="steps">
+    <div class="step">1 Booking</div>
+    <div class="step">2 Quota</div>
+    <div class="step">3 Login</div>
+    <div class="step">4 Journey</div>
+    <div class="step">5 Train</div>
+    <div class="step">6 Class</div>
+    <div class="step">7 Passenger</div>
+    <div class="step">8 Summary</div>
+    <div class="step">9 Payment</div>
+  </div>
+
+  <h2>Pick your train</h2>
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+  <form method="post">
+    {% for tr in trains %}
+      <label>
+        <input type="radio" name="train_idx" value="{{ loop.index0 }}" {% if loop.index0==0 %}checked{% endif %}>
+        {{ tr.name }} - {{ tr.time }} - ₹{{ tr.fare }} - {% if tr.availability>0 %}Available: {{ tr.availability }} seats{% else %}Waitlist{% endif %}
+      </label>
+    {% endfor %}
+    <div style="margin-top:14px;">
+      <button class="btn" type="submit">Continue</button>
+    </div>
+  </form>
+{% endblock %}
+

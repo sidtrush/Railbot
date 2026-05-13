@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="steps">
+    <div class="step">1 Booking</div>
+    <div class="step">2 Quota</div>
+    <div class="step">3 Login</div>
+    <div class="step">4 Journey</div>
+    <div class="step">5 Train</div>
+    <div class="step">6 Class</div>
+    <div class="step">7 Passenger</div>
+    <div class="step">8 Summary</div>
+    <div class="step">9 Payment</div>
+  </div>
+
+  <h2>Login (simulated OTP)</h2>
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+  <form method="post">
+    <label>Email</label>
+    <input type="email" name="email" value="{{ email or '' }}" required />
+
+    <div style="margin-top:12px;">
+      <button class="btn" name="action" value="send" type="submit">Send OTP</button>
+    </div>
+  </form>
+
+  {% if otp %}
+    <div class="card" style="margin-top:16px;padding:16px;border-radius:12px;">
+      <div style="font-weight:800;">OTP sent (demo)</div>
+      <div style="font-size:20px;font-weight:900;color:#0b7a0b;margin:6px 0;">{{ otp }}</div>
+
+      <form method="post" style="margin-top:10px;">
+        <label>Enter OTP</label>
+        <input type="text" name="otp" maxlength="6" required />
+        <div style="margin-top:12px;">
+          <button class="btn" name="action" value="verify" type="submit">Verify & Continue</button>
+        </div>
+      </form>
+    </div>
+  {% endif %}
+{% endblock %}
+

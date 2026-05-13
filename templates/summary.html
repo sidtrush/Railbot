@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="steps">
+    <div class="step">1 Booking</div>
+    <div class="step">2 Quota</div>
+    <div class="step">3 Login</div>
+    <div class="step">4 Journey</div>
+    <div class="step">5 Train</div>
+    <div class="step">6 Class</div>
+    <div class="step">7 Passenger</div>
+    <div class="step">8 Summary</div>
+    <div class="step">9 Payment</div>
+  </div>
+
+  <h2>Booking Summary</h2>
+  <div style="line-height:1.7; font-weight:700;">
+    <div>From: {{ summary.from_station }}</div>
+    <div>To: {{ summary.to_station }}</div>
+    <div>Date: {{ summary.date }}</div>
+    <div>Train: {{ summary.train_name }} ({{ summary.quota|capitalize }})</div>
+    <div>Class: {{ summary.class_type }}</div>
+    <hr style="border:none;border-top:1px solid #eee;margin:12px 0;" />
+    <div>Passenger: {{ summary.passenger.name }} | Age: {{ summary.passenger.age }} | Gender: {{ summary.passenger.gender }}</div>
+    <div>ID: {{ summary.passenger.id_type }} - {{ summary.passenger.id_number }}</div>
+    <hr style="border:none;border-top:1px solid #eee;margin:12px 0;" />
+    <div>Fare: ₹{{ summary.fare }} + ₹{{ summary.tatkal }} (Tatkal Charges) = ₹{{ summary.total }}</div>
+  </div>
+
+  <form method="post" style="margin-top:16px;">
+    <label>
+      <input type="radio" name="proceed" value="yes" checked> Proceed to payment
+    </label>
+    <div style="margin-top:12px;">
+      <button class="btn" type="submit">Proceed</button>
+    </div>
+  </form>
+{% endblock %}
+

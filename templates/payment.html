@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="steps">
+    <div class="step">1 Booking</div>
+    <div class="step">2 Quota</div>
+    <div class="step">3 Login</div>
+    <div class="step">4 Journey</div>
+    <div class="step">5 Train</div>
+    <div class="step">6 Class</div>
+    <div class="step">7 Passenger</div>
+    <div class="step">8 Summary</div>
+    <div class="step">9 Payment</div>
+  </div>
+
+  <h2>Payment (simulation)</h2>
+  <p style="font-weight:700;color:#556;">Click the button to simulate payment success and generate PNR.</p>
+
+  <form method="post">
+    <button class="btn" type="submit">Pay & Book Ticket</button>
+  </form>
+{% endblock %}
+

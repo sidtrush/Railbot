@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="steps">
+    <div class="step">1 Booking</div>
+    <div class="step">2 Quota</div>
+    <div class="step">3 Login</div>
+    <div class="step">4 Journey</div>
+    <div class="step">5 Train</div>
+    <div class="step">6 Class</div>
+    <div class="step">7 Passenger</div>
+    <div class="step">8 Summary</div>
+    <div class="step">9 Payment</div>
+  </div>
+
+  <h2>Journey details</h2>
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+  <form method="post">
+    <div class="row">
+      <div style="flex:1;min-width:220px;">
+        <label>From</label>
+        <input type="text" name="from_station" placeholder="From" required />
+      </div>
+      <div style="flex:1;min-width:220px;">
+        <label>To</label>
+        <input type="text" name="to_station" placeholder="To" required />
+      </div>
+    </div>
+    <label>Date (DD-MMM-YYYY)</label>
+    <input type="text" name="date" placeholder="DD-MMM-YYYY" required />
+
+    <div style="margin-top:14px;">
+      <button class="btn" type="submit">Continue</button>
+    </div>
+  </form>
+{% endblock %}
+

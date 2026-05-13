@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RailBot - Web</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;background:#f6f7fb;margin:0;}
+    .wrap{max-width:900px;margin:0 auto;padding:24px;}
+    .card{background:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.06);padding:20px;}
+    .steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+    .step{padding:8px 10px;border-radius:10px;background:#eef2ff;border:1px solid #dbe2ff;color:#2a3a8a;font-weight:600;font-size:13px;}
+    .error{background:#ffecec;border:1px solid #ffb3b3;color:#a10000;padding:10px;border-radius:10px;margin:10px 0;}
+    .row{display:flex;gap:12px;flex-wrap:wrap;}
+    label{display:block;margin:10px 0 6px;font-weight:700;color:#334;}
+    input[type=text], input[type=email], input[type=number], input[type=date], input[type=password]{width:100%;padding:10px;border-radius:10px;border:1px solid #d7dbe6;}
+    .btn{background:#2563eb;color:#fff;border:none;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer;}
+    .btn:disabled{opacity:.6;cursor:not-allowed;}
+    .btn-secondary{background:#6b7280;}
+    a{color:#2563eb;text-decoration:none;font-weight:700;}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div>
+          <div style="font-size:26px;font-weight:900;">🤖 RailBot</div>
+          <div style="color:#556;font-weight:600;">Train ticket booking (demo OTP + demo payment)</div>
+        </div>
+        <div style="color:#6b7280;font-weight:700;">Web UI</div>
+      </div>
+      <hr style="border:none;border-top:1px solid #eef0f6;margin:16px 0;" />
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+</body>
+</html>
+
